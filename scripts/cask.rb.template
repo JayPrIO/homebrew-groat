@@ -3,7 +3,7 @@ cask "@TOKEN@" do
   sha256 "@SHA256@"
 
   url "https://github.com/JayPrIO/groat-app/releases/download/#{version}/Groat-#{version}.dmg"
-  name "Groat"
+  name "Groat Terminal"
   desc "Market terminal with charts, screening, paper trading and AI reports"
   homepage "https://github.com/JayPrIO/groat-app"
 

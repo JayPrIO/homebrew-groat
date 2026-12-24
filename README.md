@@ -1,6 +1,6 @@
-# Groat for Homebrew
+# Groat Terminal for Homebrew
 
-Installs [Groat](https://github.com/JayPrIO/groat-app), a native macOS market terminal. Needs an Apple Silicon Mac with macOS 15 or later.
+Installs [Groat Terminal](https://github.com/JayPrIO/groat-app), a native macOS market terminal. Needs an Apple Silicon Mac with macOS 15 or later.
 
 | Version | Install |
 |---|---|
