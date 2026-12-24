@@ -1,0 +1,43 @@
+# Checks hourly for a new Groat release and updates the casks.
+name: Update
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-${{ github.ref }}
+
+jobs:
+  update:
+    name: Update and check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write # commits the new versions
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Find the newest releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/update.sh
+      - name: Check
+        run: |
+          shellcheck scripts/*.sh
+          if compgen -G "Casks/*.rb" > /dev/null; then /home/linuxbrew/.linuxbrew/bin/brew style Casks/*.rb; fi
+      - name: Save
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          git add Casks
+          if git diff --cached --quiet; then echo "Already up to date"; exit; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update Groat"
+          git push
