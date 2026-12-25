@@ -1,6 +1,6 @@
 cask "groat@beta" do
-  version "1.0.0-beta.1"
-  sha256 "5c555622684c927585376a9e3acf691f876d5bf163ac0bd90f5c389591d56fce"
+  version "1.0.0-beta.2"
+  sha256 "3e526e143a115fe03ad3f0fcc74de18ce3661e751a3cba472dc4c748505da44b"
 
   url "https://github.com/JayPrIO/groat-app/releases/download/#{version}/Groat-#{version}.dmg"
   name "Groat Terminal"
